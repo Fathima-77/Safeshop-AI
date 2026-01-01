@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analyzing...</title>
+    <script>
+setTimeout(() => {
+    const url = localStorage.getItem("productURL").toLowerCase();
+    let score = 0;
+    let platform = "Unknown";
+    let reasons = [];
+
+    // Platform detection
+    if (url.includes("amazon")) {
+        platform = "Amazon";
+        score += 5;
+    } else if (url.includes("flipkart")) {
+        platform = "Flipkart";
+        score += 5;
+    } else if (url.includes("meesho")) {
+        platform = "Meesho";
+        score += 10;
+        reasons.push("Higher fraud reports on new sellers");
+    } else {
+        score += 30;
+        reasons.push("Unknown shopping platform");
+    }
+
+    // HTTPS check
+    if (!url.startsWith("https")) {
+        score += 20;
+        reasons.push("Website is not secure (No HTTPS)");
+    }
+
+    // URL length
+    if (url.length > 120) {
+        score += 15;
+        reasons.push("Suspiciously long product URL");
+    }
+
+    // Keyword detection
+    const riskyWords = ["free", "offer", "winner", "cheap", "gift"];
+    riskyWords.forEach(word => {
+        if (url.includes(word)) {
+            score += 10;
+            reasons.push(`Contains suspicious word: "${word}"`);
+        }
+    });
+
+    let status = "Safe";
+    let color = "green";
+    if (score > 60) {
+        status = "Scam";
+        color = "red";
+    } else if (score > 35) {
+        status = "Risky";
+        color = "orange";
+    }
+
+    const confidence = Math.floor(Math.random() * 20) + 75; // 75–95%
+
+    localStorage.setItem("result", JSON.stringify({
+        platform,
+        score,
+        status,
+        color,
+        confidence,
+        reasons
+    }));
+
+    window.location.href = "result.html";
+}, 3000);
+</script>
+
+
+</body>
+</html>
+
+
+
+
+

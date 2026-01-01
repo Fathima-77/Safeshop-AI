@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShopSafe AI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 0 10px #aaa;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px;
+            width: 100%;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>ShopSafe AI</h2>
+    <p>Paste Product URL</p>
+
+    <input type="text" id="url" placeholder="https://www.amazon.in/product">
+
+    <button onclick="analyze()">Analyze Product</button>
+</div>
+
+<script>
+function analyze() {
+    const url = document.getElementById("url").value;
+
+    if (url === "") {
+        alert("Please enter product URL");
+        return;
+    }
+
+    localStorage.setItem("productURL", url);
+    window.location.href = "analyze.html";
+}
+</script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef3ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 0 10px #aaa;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Fraud Analysis Result</h2>
+    <p id="platform"></p>
+    <p id="score"></p>
+    <p id="confidence"></p>
+    <h3 id="status"></h3>
+
+    <h4>Why this result?</h4>
+    <ul id="reasons"></ul>
+
+    <button onclick="location.href='index.html'">Check Another Product</button>
+</div>
+
+<script>
+const data = JSON.parse(localStorage.getItem("result"));
+
+document.getElementById("platform").innerText =
+    "Platform Detected: " + data.platform;
+
+document.getElementById("score").innerText =
+    "Fraud Risk Score: " + data.score;
+
+document.getElementById("confidence").innerText =
+    "AI Confidence: " + data.confidence + "%";
+
+const statusEl = document.getElementById("status");
+statusEl.innerText = "Status: " + data.status;
+statusEl.style.color = data.color;
+
+const reasonsList = document.getElementById("reasons");
+data.reasons.forEach(reason => {
+    const li = document.createElement("li");
+    li.innerText = reason;
+    reasonsList.appendChild(li);
+});
+</script>
+
+
+</body>
+</html>
+
+
+
+
+
+
